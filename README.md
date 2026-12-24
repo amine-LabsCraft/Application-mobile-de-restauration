@@ -1,393 +1,199 @@
+<picture>
+  <source media="(max-width: 700px)" srcset="docs/hero-m.svg">
+  <img src="docs/hero.svg" width="100%" alt="Burger Queen, une application mobile de restauration en Flutter, pour Android et iOS. Le titre est un burger dont les couches tombent une à une.">
+</picture>
+
 <p align="center">
-  <img src="screenshots/banner.png" width="900">
+  <a href="#lapp"><img src="docs/btn-app.svg" height="46" alt="L'app"></a>
+  <a href="#la-carte"><img src="docs/btn-carte.svg" height="46" alt="La carte"></a>
+  <a href="#en-cuisine"><img src="docs/btn-cuisine.svg" height="46" alt="En cuisine"></a>
+  <a href="#commander"><img src="docs/btn-commander.svg" height="46" alt="Commander"></a>
+  <a href="#laddition"><img src="docs/btn-addition.svg" height="46" alt="L'addition"></a>
 </p>
 
-<h1 align="center">🍔 Burger Queen</h1>
+## L'app
 
-<p align="center">
-Flutter • Dart • Android • iOS • Material Design 3
-</p>
+<picture>
+  <source media="(max-width: 700px)" srcset="docs/app-m.webp">
+  <img src="docs/app.webp" width="100%" alt="L'application filmée en vrai : l'écran défile du restaurant le plus proche jusqu'aux desserts, et la liste à gauche indique la section affichée.">
+</picture>
 
-# 🍔 Burger Queen
+**Burger Queen** reproduit l'expérience d'une application de restauration rapide : repérer le restaurant le plus proche, voir l'offre du moment, parcourir toute la carte. Un seul code source Flutter sert Android et iOS. L'animation ci-dessus montre l'application réelle, filmée depuis le code de ce dépôt.
 
-Application mobile de restauration rapide développée avec Flutter et Dart dans le cadre du module Développement Mobile de l'ENSA Khouribga.
+Projet réalisé pour le module **Développement Mobile**, filière Ingénierie Informatique et Digitalisation, à l'**ENSA Khouribga**, en 2025-2026.
 
-Burger Queen est une application cross-platform permettant aux utilisateurs de découvrir un menu interactif, consulter les offres du moment, localiser le restaurant le plus proche et parcourir différentes catégories de produits dans une interface moderne inspirée des standards UI/UX des grandes chaînes de restauration. :contentReference[oaicite:1]{index=1} :contentReference[oaicite:2]{index=2}
+## La carte
 
----
+<picture>
+  <source media="(max-width: 700px)" srcset="docs/burgers-m.webp">
+  <img src="docs/burgers.webp" width="100%" alt="Chaud devant, les burgers : Big Queen, Twins, Egg Bacon, Prince et Cheese.">
+</picture>
 
-## 📱 Aperçu du projet
+<picture>
+  <source media="(max-width: 700px)" srcset="docs/accompagnements-m.webp">
+  <img src="docs/accompagnements.webp" width="100%" alt="Les accompagnements : patate douce, poutine, potatoes et frites.">
+</picture>
 
-L'application reproduit l'expérience d'une application mobile de restauration rapide moderne en proposant :
+<picture>
+  <source media="(max-width: 700px)" srcset="docs/boissons-m.webp">
+  <img src="docs/boissons.webp" width="100%" alt="Une petite soif ? Le classique, eau gazeuse, à l'orange et goût fraise.">
+</picture>
 
-- 📍 Localisation du restaurant le plus proche
-- 🎁 Bannière promotionnelle dynamique
-- 🍔 Catalogue de burgers avec défilement horizontal
-- 🍟 Liste des accompagnements
-- 🥤 Catalogue des boissons
-- 🍩 Galerie de desserts en grille
-- 🎨 Interface fidèle à une maquette professionnelle
-- 📲 Compatibilité Android et iOS à partir d'un unique code source Flutter :contentReference[oaicite:3]{index=3} :contentReference[oaicite:4]{index=4}
+<picture>
+  <source media="(max-width: 700px)" srcset="docs/desserts-m.webp">
+  <img src="docs/desserts.webp" width="100%" alt="La touche sucrée pour finir en beauté : crêpe fraise, donut, cupcake et glace Oreo.">
+</picture>
 
----
+## En cuisine
 
-# 🎯 Objectifs du projet
+<picture>
+  <source media="(max-width: 700px)" srcset="docs/cuisine-m.svg">
+  <img src="docs/cuisine.svg" width="100%" alt="Le code se lit comme un burger. Pain du dessus : main.dart lance l'application et pose le thème rose. Salade : AppBar, le titre et les icônes. Tomate : SingleChildScrollView, un seul défilement pour tout l'écran. Steak et cheddar : home_screen.dart, les six sections. Pain du dessous : assets/images, les 19 photos de l'application.">
+</picture>
 
-Ce projet a été réalisé afin de :
+<details>
+<summary><b>La recette complète, widget par widget</b></summary>
+<br/>
 
-- Maîtriser Flutter et Dart
-- Construire une interface mobile moderne
-- Organiser une application Flutter de manière maintenable
-- Manipuler différents widgets Flutter
-- Gérer des assets multimédias
-- Produire une application cross-platform complète :contentReference[oaicite:5]{index=5}
+```mermaid
+flowchart TB
+    app["MaterialApp"] --> home["HomeScreen"] --> sc["Scaffold"]
+    sc --> bar["AppBar"]
+    sc --> scroll["SingleChildScrollView"] --> col["Column"]
+    col --> s1["Restaurant<br/>le plus proche"]
+    col --> s2["En ce moment"]
+    col --> s3["Burgers<br/>ListView"]
+    col --> s4["Accompagnements<br/>Row"]
+    col --> s5["Boissons<br/>ListView"]
+    col --> s6["Desserts<br/>GridView"]
 
----
+    classDef base fill:#FCE4EC,stroke:#C2185B,color:#3A0E22
+    classDef section fill:#C2185B,stroke:#7d0f3a,color:#ffffff
+    class app,home,sc,scroll,col base
+    class bar,s1,s2,s3,s4,s5,s6 section
+```
 
-# 🛠 Technologies utilisées
+</details>
+
+<details>
+<summary><b>Les ingrédients et leurs versions</b></summary>
+<br/>
 
 | Technologie | Utilisation |
-|------------|------------|
+|---|---|
 | Flutter 3.41.9 | Développement mobile cross-platform |
 | Dart 3.11.5 | Langage principal |
-| Material Design 3 | Design System |
+| Material Design 3 | Design system |
 | VS Code | Environnement de développement |
 | Mobile Device Preview | Prévisualisation mobile |
 | pub.dev | Gestion des packages |
 
-:contentReference[oaicite:6]{index=6}
+</details>
 
----
-
-# 🏗 Architecture du projet
+<details>
+<summary><b>Le plan de travail, dossier par dossier</b></summary>
+<br/>
 
 ```text
-burger_queen/
-│
+Application-mobile-de-restauration/
 ├── lib/
-│   ├── main.dart
-│   └── home_screen.dart
-│
+│   ├── main.dart            # thème et point d'entrée
+│   └── home_screen.dart     # les sections de l'écran d'accueil
 ├── assets/
-│   └── images/
-│
+│   └── images/              # 19 photos JPEG, 1,67 Mo
+├── docs/                    # visuels de cette page
+├── test/
 ├── pubspec.yaml
-│
+├── LICENSE
 └── README.md
 ```
 
-:contentReference[oaicite:7]{index=7}
+</details>
 
----
+### Les sauces
 
-# 📂 Structure fonctionnelle
+<picture>
+  <source media="(max-width: 700px)" srcset="docs/palette-m.svg">
+  <img src="docs/palette.svg" width="100%" alt="La palette de l'application, coulée comme des sauces : rose principal #E8759A, rose foncé #C2185B, rose clair #FCE4EC, blanc #FFFFFF, gris texte #505050.">
+</picture>
 
-L'application est composée de 7 sections principales :
+À copier : `#E8759A` `#C2185B` `#FCE4EC` `#FFFFFF` `#505050`
 
-| N° | Section |
-|----|----------|
-| 1 | AppBar |
-| 2 | Restaurant le plus proche |
-| 3 | Bannière promotionnelle |
-| 4 | Burgers |
-| 5 | Accompagnements |
-| 6 | Boissons |
-| 7 | Desserts |
+## Commander
 
-:contentReference[oaicite:8]{index=8}
+Il faut [Flutter](https://docs.flutter.dev/get-started/install), puis un téléphone, un émulateur ou un navigateur.
 
----
-
-# 🎨 Charte graphique
-
-Palette principale :
-
-| Couleur | Code |
-|----------|---------|
-| Rose principal | #E8759A |
-| Rose foncé | #C2185B |
-| Rose clair | #FCE4EC |
-| Blanc | #FFFFFF |
-| Gris texte | #505050 |
-
-:contentReference[oaicite:9]{index=9}
-
-Cette identité visuelle permet d'obtenir une interface cohérente, moderne et agréable à utiliser.
-
----
-
-# 🧩 Architecture Flutter
-
-```text
-MaterialApp
-│
-└── HomeScreen
-    │
-    └── Scaffold
-        │
-        └── SingleChildScrollView
-            │
-            └── Column
-                │
-                ├── RestaurantCard
-                ├── EnCeMomentSection
-                ├── BurgersSection
-                ├── AccompagnementsSection
-                ├── BoissonsSection
-                └── DessertsSection
-```
-
-:contentReference[oaicite:10]{index=10}
-
----
-
-# 🍔 Contenu du menu
-
-## Burgers
-
-- Twins
-- Big Queen
-- Egg Bacon Burger
-- Prince
-- Cheese Burger
-
-:contentReference[oaicite:11]{index=11}
-
----
-
-## 🍟 Accompagnements
-
-- Frites
-- Patate douce
-- Poutine
-- Potatoes
-
-:contentReference[oaicite:12]{index=12}
-
----
-
-## 🥤 Boissons
-
-- Cola classique
-- Eau gazeuse
-- Soda orange
-- Soda fraise
-
-:contentReference[oaicite:13]{index=13}
-
----
-
-## 🍩 Desserts
-
-- Glace Oreo
-- Crêpe Fraise
-- Donut
-- Cupcake
-
-:contentReference[oaicite:14]{index=14}
-
----
-
-# 🖼 Gestion des Assets
-
-Le projet utilise :
-
-```text
-19 images JPEG
-1.65 MB
-```
-
-réparties entre :
-
-- Burgers
-- Accompagnements
-- Boissons
-- Desserts
-- Bannière promotionnelle
-
-:contentReference[oaicite:15]{index=15}
-
----
-
-# ⚙ Installation
-
-## Cloner le dépôt
+**1. Passer commande**
 
 ```bash
-git clone https://github.com/votre-compte/burger_queen.git
+git clone https://github.com/amine-LabsCraft/Application-mobile-de-restauration.git
+cd Application-mobile-de-restauration
 ```
 
-## Accéder au projet
-
-```bash
-cd burger_queen
-```
-
-## Installer les dépendances
+**2. Réunir les ingrédients**
 
 ```bash
 flutter pub get
 ```
 
-## Lancer l'application
+**3. Servir chaud**
 
 ```bash
 flutter run
 ```
 
----
+Pas de téléphone sous la main ? L'application se lance aussi dans Chrome :
 
-# 📋 Dépendances
-
-```yaml
-dependencies:
-  flutter:
-    sdk: flutter
-
-  cupertino_icons: ^1.0.2
+```bash
+flutter run -d chrome
 ```
 
-:contentReference[oaicite:16]{index=16}
+<details>
+<summary><b>Validation réalisée pendant le projet</b></summary>
+<br/>
 
----
+| Niveau | Points contrôlés |
+|---|---|
+| Unitaire | Intégrité des burgers, des boissons, des desserts et des accompagnements |
+| Widgets | AppBar, carte restaurant, défilement horizontal des burgers, grille des desserts, défilement vertical complet |
+| Visuel | Conformité à la maquette : 8 critères validés sur 8 |
+| Robustesse | Chargement des 19 assets, aucun overflow Flutter, aucun crash observé |
 
-# 🧪 Tests réalisés
+Bilan : 12 cas de test, 12 succès.
 
-L'application a été validée à travers plusieurs niveaux de tests.
+</details>
 
-## Tests unitaires
+## Prochains plats
 
-✔ Intégrité des burgers
+<picture>
+  <source media="(max-width: 700px)" srcset="docs/commandes-m.svg">
+  <img src="docs/commandes.svg" width="100%" alt="Écran de commandes. En préparation : panier, connexion, API REST, géolocalisation, paiement, animations. Prêt : le plus proche, en ce moment, burgers, accompagnements, boissons, desserts.">
+</picture>
 
-✔ Intégrité des boissons
+<details>
+<summary><b>Comment ces plats seront préparés</b></summary>
+<br/>
 
-✔ Intégrité des desserts
+| À venir | Piste technique |
+|---|---|
+| Panier | Provider, Riverpod ou Bloc |
+| Connexion | Firebase Auth |
+| API REST | FastAPI ou Node.js |
+| Géolocalisation réelle | Package Geolocator |
+| Paiement en ligne | Stripe ou CMI Maroc |
+| Animations avancées | Hero Animations, AnimatedContainer |
 
-✔ Intégrité des accompagnements
+</details>
 
----
+## L'addition
 
-## Tests widgets
+<picture>
+  <source media="(max-width: 700px)" srcset="docs/addition-m.svg">
+  <img src="docs/addition.svg" width="100%" alt="Bon appétit ! Ticket de caisse Burger Queen. Chef : Amine Ait Ali. Poste : Data &amp; AI Engineer. Recette : Flutter et Dart. Licence : MIT. Total : offert.">
+</picture>
 
-✔ AppBar
-
-✔ Carte restaurant
-
-✔ Scroll horizontal burgers
-
-✔ Grille desserts
-
-✔ Scroll vertical complet
-
----
-
-## Tests visuels
-
-✔ Conformité à la maquette
-
-```text
-100 %
-8/8 critères validés
-```
-
-:contentReference[oaicite:17]{index=17}
-
----
-
-## Tests de robustesse
-
-✔ Chargement des 19 assets
-
-✔ Aucun overflow Flutter
-
-✔ Aucun crash observé
-
-:contentReference[oaicite:18]{index=18}
-
----
-
-# 📊 Résultats
-
-| Indicateur | Valeur |
-|------------|---------|
-| Cas de tests | 12 |
-| Succès | 12 |
-| Échecs | 0 |
-| Taux de réussite | 100 % |
-
-:contentReference[oaicite:19]{index=19}
-
----
-
-# 🚀 Perspectives d'évolution
-
-Les futures versions pourraient intégrer :
-
-### 🛒 Gestion de panier
-
-Provider / Riverpod / Bloc
-
-### 🔐 Authentification
-
-Firebase Auth
-
-### 🌍 API REST
-
-FastAPI ou Node.js
-
-### 📍 Géolocalisation réelle
-
-Package Geolocator
-
-### 💳 Paiement en ligne
-
-Stripe ou CMI Maroc
-
-### ✨ Animations avancées
-
-Hero Animations
-
-AnimatedContainer
-
-:contentReference[oaicite:20]{index=20}
-
----
-
-# 🎓 Contexte académique
-
-Projet réalisé dans le cadre du module :
-
-**Développement Mobile**
-
-Filière :
-
-**Ingénierie Informatique et Digitalisation (IID)**
-
-École Nationale des Sciences Appliquées de Khouribga
-
-Année universitaire 2025–2026. :contentReference[oaicite:21]{index=21}
-
----
-
-# 👨‍💻 Auteur
-
- 
-<div align="center">
-
- 
-**MediSchool**
-*by* **Amine Ait Ali** · Data & AI Engineer
- 
-[![GitHub](https://img.shields.io/badge/GitHub-amine--LabsCraft-181717?style=flat&logo=github)](https://github.com/amine-LabsCraft)
-[![Portfolio](https://img.shields.io/badge/Portfolio-amine--aitali--5752.netlify.app-00C7B7?style=flat&logo=netlify&logoColor=white)](https://amine-aitali-5752.netlify.app/)
- 
-**[⬆ Retour en haut](#-medischool)**
- 
-</div>
- 
-
----
-
-# 📄 Licence
-
-Projet académique réalisé à des fins pédagogiques.
+<p align="center">
+  <a href="https://github.com/amine-LabsCraft"><img src="docs/btn-github.svg" height="46" alt="GitHub d'Amine Ait Ali"></a>
+  <a href="https://amine-aitali-5752.netlify.app/"><img src="docs/btn-portfolio.svg" height="46" alt="Portfolio d'Amine Ait Ali"></a>
+  <a href="LICENSE"><img src="docs/btn-licence.svg" height="46" alt="Licence MIT"></a>
+</p>
