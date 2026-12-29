@@ -102,7 +102,7 @@ Application-mobile-de-restauration/
 ├── assets/
 │   └── images/              # 19 photos JPEG, 1,67 Mo
 ├── docs/                    # visuels de cette page
-├── test/
+├── test/                    # 12 tests automatisés
 ├── pubspec.yaml
 ├── LICENSE
 └── README.md
@@ -149,17 +149,20 @@ flutter run -d chrome
 ```
 
 <details>
-<summary><b>Validation réalisée pendant le projet</b></summary>
+<summary><b>Goûter avant de servir : 12 tests automatisés</b></summary>
 <br/>
 
-| Niveau | Points contrôlés |
-|---|---|
-| Unitaire | Intégrité des burgers, des boissons, des desserts et des accompagnements |
-| Widgets | AppBar, carte restaurant, défilement horizontal des burgers, grille des desserts, défilement vertical complet |
-| Visuel | Conformité à la maquette : 8 critères validés sur 8 |
-| Robustesse | Chargement des 19 assets, aucun overflow Flutter, aucun crash observé |
+```bash
+flutter test
+```
 
-Bilan : 12 cas de test, 12 succès.
+| Groupe | Tests | Ce qui est vérifié |
+|---|:---:|---|
+| La carte | 4 | Chaque burger, accompagnement, boisson et dessert s'affiche avec la bonne photo |
+| L'écran | 5 | AppBar fixe, carte du restaurant, défilement horizontal des burgers, grille des desserts, défilement vertical complet |
+| La robustesse | 3 | Chargement des 19 photos, aucun débordement de 360 à 768 px de large, commande et rotation sans plantage |
+
+Contrôle visuel réalisé pendant le projet : 8 critères de la maquette validés sur 8.
 
 </details>
 
